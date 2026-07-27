@@ -1,0 +1,90 @@
+using System;
+
+namespace StudentInformation
+{
+       class Student
+    {
+                private int adminNumber;
+        private string name;
+        private int semester;
+        private string course;
+        private double fees;
+        private double percentage;
+        private double scholarship;
+        private double finalFees;
+
+               public Student(int adminNumber, string name, int semester,
+                       string course, double fees, double percentage)
+        {
+            this.adminNumber = adminNumber;
+            this.name = name;
+            this.semester = semester;
+            this.course = course;
+            this.fees = fees;
+            this.percentage = percentage;
+
+                       if (percentage >= 90)
+            {
+                scholarship = fees * 0.50;   // 50% scholarship
+            }
+            else if (percentage >= 70 && percentage < 90)
+            {
+                scholarship = fees * 0.20;   // 20% scholarship
+            }
+            else
+            {
+                scholarship = 0;             // No scholarship
+            }
+
+            finalFees = fees - scholarship;
+        }
+
+               public void DisplayDetails()
+        {
+           
+           Console.WriteLine("\n-----------------------------------------------------------");
+            Console.WriteLine("\n----- Student Information -----");
+            Console.WriteLine("Admin Number : " + adminNumber);
+            Console.WriteLine("Name         : " + name);
+            Console.WriteLine("Semester     : " + semester);
+            Console.WriteLine("Course       : " + course);
+            Console.WriteLine("Fees         : " + fees);
+            Console.WriteLine("Percentage   : " + percentage + "%");
+            Console.WriteLine("Scholarship  : " + scholarship);
+            Console.WriteLine("Fees to Pay  : " + finalFees);
+            Console.WriteLine("\n----------------------------------------------------------");
+
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+                       Console.Write("Enter Admin Number: ");
+            int adminNo = Convert.ToInt32(Console.ReadLine());
+
+            Console.Write("Enter Name: ");
+            string name = Console.ReadLine();
+
+            Console.Write("Enter Semester: ");
+            int semester = Convert.ToInt32(Console.ReadLine());
+
+            Console.Write("Enter Course: ");
+            string course = Console.ReadLine();
+
+            Console.Write("Enter Fees: ");
+            double fees = Convert.ToDouble(Console.ReadLine());
+
+            Console.Write("Enter Percentage: ");
+            double percentage = Convert.ToDouble(Console.ReadLine());
+
+                       Student s1 = new Student(adminNo, name, semester,
+                                     course, fees, percentage);
+
+                       s1.DisplayDetails();
+
+            Console.ReadKey();
+        }
+    }
+} 
